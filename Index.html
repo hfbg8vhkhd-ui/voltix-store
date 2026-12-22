@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>VOLTIX STORE | Tecnología</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#090d18;color:#f5f7ff}
+    header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #20283a}
+    .logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#65e5ff}
+    nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+    .hero{padding:85px 7%;text-align:center;background:radial-gradient(ellipse at top,#163c58,#090d18 70%)}
+    .hero h1{font-size:clamp(38px,7vw,68px);margin-bottom:18px}
+    .hero h1 span{color:#65e5ff}
+    .hero p{color:#b6c2d8;font-size:17px;line-height:1.6}
+    .cta{display:inline-block;margin-top:27px;background:#65e5ff;color:#07111c;padding:15px 25px;border-radius:10px;text-decoration:none;font-weight:bold}
+    section{padding:55px 7%}
+    .heading{text-align:center;margin-bottom:32px}
+    .heading h2{font-size:30px;margin-bottom:10px}
+    .heading p{color:#9ba9c0}
+    .filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+    .filters button{background:#151e30;border:1px solid #293650;color:white;padding:10px 17px;border-radius:20px;cursor:pointer}
+    .filters button.active{background:#65e5ff;color:#07111c}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .product{background:#121b2c;border:1px solid #26344c;border-radius:16px;overflow:hidden}
+    .product .emoji{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#172b43,#101827);font-size:65px}
+    .info{padding:20px}
+    .info small{color:#65e5ff}
+    .info h3{margin:9px 0}
+    .price{color:#aab8cf;margin:12px 0 17px}
+    .buy{display:block;text-align:center;background:#65e5ff;color:#07111c;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold}
+    .about{text-align:center;background:#101827}
+    .about p{max-width:650px;margin:auto;color:#b6c2d8;line-height:1.8}
+    footer{text-align:center;padding:30px;color:#8291a9;font-size:13px}
+    footer a{color:#65e5ff}
+    @media(max-width:600px){header{padding:18px 5%;flex-direction:column;gap:15px}nav a{margin:0 8px}.hero{padding:65px 6%}section{padding:45px 6%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">VOLTIX STORE</div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <h1>LA TECNOLOGÍA<br>ESTÁ EN <span>VOLTIX</span></h1>
+      <p>Móviles, tablets y consolas.<br>Descubre nuestros productos y consulta disponibilidad.</p>
+      <a class="cta" href="#productos">Ver catálogo</a>
+    </section>
+
+    <section id="productos">
+      <div class="heading">
+        <h2>Nuestro catálogo</h2>
+        <p>Encuentra tu próximo dispositivo.</p>
+      </div>
+
+      <div class="filters">
+        <button class="active" onclick="filter('todos',this)">Todos</button>
+        <button onclick="filter('moviles',this)">Móviles</button>
+        <button onclick="filter('tablets',this)">Tablets</button>
+        <button onclick="filter('consolas',this)">Consolas</button>
+      </div>
+
+      <div class="products">
+        <article class="product" data-category="moviles">
+          <div class="emoji">📱</div>
+          <div class="info">
+            <small>MÓVILES</small>
+            <h3>iPhone</h3>
+            <p>Consulta los modelos disponibles.</p>
+            <div class="price">Precio: consultar</div>
+            <a class="buy" href="https://t.me/josegomez1714">Consultar por Telegram</a>
+          </div>
+        </article>
+
+        <article class="product" data-category="moviles">
+          <div class="emoji">📲</div>
+          <div class="info">
+            <small>MÓVILES</small>
+            <h3>Samsung Galaxy</h3>
+            <p>Consulta modelos y disponibilidad.</p>
+            <div class="price">Precio: consultar</div>
+            <a class="buy" href="https://t.me/josegomez1714">Consultar por Telegram</a>
+          </div>
+        </article>
+
+        <article class="product" data-category="tablets">
+          <div class="emoji">▣</div>
+          <div class="info">
+            <small>TABLETS</small>
+            <h3>iPad</h3>
+            <p>Consulta modelos disponibles.</p>
+            <div class="price">Precio: consultar</div>
+            <a class="buy" href="https://t.me/josegomez1714">Consultar por Telegram</a>
+          </div>
+        </article>
+
+        <article class="product" data-category="tablets">
+          <div class="emoji">💻</div>
+          <div class="info">
+            <small>TABLETS</small>
+            <h3>Tablets Android</h3>
+            <p>Consulta opciones y disponibilidad.</p>
+            <div class="price">Precio: consultar</div>
+            <a class="buy" href="https://t.me/josegomez1714">Consultar por Telegram</a>
+          </div>
+        </article>
+
+        <article class="product" data-category="consolas">
+          <div class="emoji">🎮</div>
+          <div class="info">
+            <small>CONSOLAS</small>
+            <h3>PlayStation 5</h3>
+            <p>Consulta versiones y disponibilidad.</p>
+            <div class="price">Precio: consultar</div>
+            <a class="buy" href="https://t.me/josegomez1714">Consultar por Telegram</a>
+          </div>
+        </article>
+
+        <article class="product" data-category="consolas">
+          <div class="emoji">🕹️</div>
+          <div class="info">
+            <small>CONSOLAS</small>
+            <h3>Otras consolas</h3>
+            <p>Pregúntanos por otros modelos.</p>
+            <div class="price">Precio: consultar</div>
+            <a class="buy" href="https://t.me/josegomez1714">Consultar por Telegram</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="contacto">
+      <div class="heading"><h2>¿Quieres comprar?</h2></div>
+      <p>Contacta con VOLTIX STORE por Telegram para consultar precios, disponibilidad y resolver tus dudas.</p>
+      <a class="cta" href="https://t.me/josegomez1714">Hablar por Telegram</a>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 VOLTIX STORE · Todos los derechos reservados.<br><br>
+    Contacto: <a href="https://t.me/josegomez1714">@josegomez1714</a>
+  </footer>
+
+  <script>
+    function filter(category,button){
+      document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+      button.classList.add('active');
+      document.querySelectorAll('.product').forEach(p=>{
+        p.style.display=category==='todos'||p.dataset.category===category?'':'none';
+      });
+    }
+  </script>
+</body>
+</html>
